@@ -1,0 +1,6 @@
+{
+  "name": "Projeto AAIA — MCAF Tutor Experimental",
+  "description": "Plataforma experimental de tutoria com fricção cognitiva, andaimamento adaptativo (Middleware MCAF) e avaliação longitudinal quadripartida (PPGI-UNIRIO).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

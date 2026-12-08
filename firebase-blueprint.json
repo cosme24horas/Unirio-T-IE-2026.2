@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Pseudonymized participant or researcher profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "participantCode": {
+          "type": "string",
+          "pattern": "^[A-Z0-9\\-]{2,24}$",
+          "maxLength": 24
+        },
+        "role": {
+          "type": "string",
+          "enum": ["participant", "researcher"]
+        },
+        "assignedGroup": {
+          "type": "string",
+          "enum": ["aaia", "control"]
+        },
+        "groupSource": {
+          "type": "string",
+          "enum": ["code", "randomized", "self_test"]
+        },
+        "consentAcceptedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "participantCode", "role", "assignedGroup", "groupSource", "consentAcceptedAt", "createdAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Isolated experimental session tracking condition, MCAF FSM state, and protocol stage.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "participantCode": {
+          "type": "string",
+          "pattern": "^[A-Z0-9\\-]{2,24}$",
+          "maxLength": 24
+        },
+        "group": {
+          "type": "string",
+          "enum": ["aaia", "control"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["self_test", "pilot", "dissertation"]
+        },
+        "topicId": {
+          "type": "string",
+          "pattern": "^[a-z0-9\\-]{2,64}$",
+          "maxLength": 64
+        },
+        "currentFsmState": {
+          "type": "string",
+          "enum": [
+            "AGUARDANDO_SOLICITACAO",
+            "INTERCEPTACAO_RF01",
+            "AGUARDANDO_TENTATIVA",
+            "AVALIANDO_LACUNA",
+            "SELECIONANDO_ANDAIME",
+            "CONSOLIDANDO_MEMORIA",
+            "DIRECT_ANSWER"
+          ]
+        },
+        "evasionStreak": {
+          "type": "integer"
+        },
+        "turnCount": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pretest", "studying", "post_0d", "waiting_7d", "completed"]
+        },
+        "studyStartedAtMs": {
+          "type": "integer"
+        },
+        "studyEndedAtMs": {
+          "type": "integer"
+        },
+        "post7dUnlockAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "participantCode",
+        "group",
+        "mode",
+        "topicId",
+        "currentFsmState",
+        "evasionStreak",
+        "turnCount",
+        "status",
+        "studyStartedAtMs",
+        "studyEndedAtMs",
+        "post7dUnlockAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SessionTurn": {
+      "title": "SessionTurn",
+      "description": "Individual dialogue turn with MCAF FSM state transitions and reflection latency telemetry.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "turnIndex": {
+          "type": "integer"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "fsmStateBefore": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "fsmStateAfter": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "scaffoldLevel": {
+          "type": "integer"
+        },
+        "reflectionLatencyMs": {
+          "type": "integer"
+        },
+        "wordCount": {
+          "type": "integer"
+        },
+        "attemptClassification": {
+          "type": "string",
+          "enum": [
+            "none",
+            "question",
+            "valid_attempt",
+            "partial_attempt",
+            "incorrect_attempt",
+            "evasion",
+            "direct_mode"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "sessionId",
+        "turnIndex",
+        "role",
+        "content",
+        "fsmStateBefore",
+        "fsmStateAfter",
+        "scaffoldLevel",
+        "reflectionLatencyMs",
+        "wordCount",
+        "attemptClassification",
+        "createdAt"
+      ]
+    },
+    "AssessmentRecord": {
+      "title": "AssessmentRecord",
+      "description": "Pre-test, Immediate Post-test (0d), or Delayed Post-test (7d) scores and cognitive load / authorship scales.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "participantCode": {
+          "type": "string",
+          "pattern": "^[A-Z0-9\\-]{2,24}$",
+          "maxLength": 24
+        },
+        "group": {
+          "type": "string",
+          "enum": ["aaia", "control"]
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["pre", "post_0d", "post_7d"]
+        },
+        "answers": {
+          "type": "array",
+          "maxLength": 10
+        },
+        "rawScore": {
+          "type": "number"
+        },
+        "maxPossible": {
+          "type": "number"
+        },
+        "normalizedScore": {
+          "type": "number"
+        },
+        "hakeGain": {
+          "type": "number"
+        },
+        "leppinkIntrinsic": {
+          "type": "number"
+        },
+        "leppinkExtraneous": {
+          "type": "number"
+        },
+        "leppinkGermane": {
+          "type": "number"
+        },
+        "kosmynaAuthorship": {
+          "type": "number"
+        },
+        "kosmynaSelfEfficacy": {
+          "type": "number"
+        },
+        "kosmynaCognitiveDebt": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "sessionId",
+        "participantCode",
+        "group",
+        "stage",
+        "answers",
+        "rawScore",
+        "maxPossible",
+        "normalizedScore",
+        "hakeGain",
+        "leppinkIntrinsic",
+        "leppinkExtraneous",
+        "leppinkGermane",
+        "kosmynaAuthorship",
+        "kosmynaSelfEfficacy",
+        "kosmynaCognitiveDebt",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Pseudonymized user profile and consent record."
+    },
+    "/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Study session state, group allocation, and FSM snapshot."
+    },
+    "/sessions/{sessionId}/turns/{turnId}": {
+      "schema": { "$ref": "#/entities/SessionTurn" },
+      "description": "Dialogue turns and MCAF telemetry under the parent session."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/AssessmentRecord" },
+      "description": "Longitudinal test scores and psychometric scales (pre, post_0d, post_7d)."
+    }
+  }
+}
